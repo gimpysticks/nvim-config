@@ -7,3 +7,5 @@ foo.*
 *.log
 data
 .envrc
+state/undo/
+state/shada/
