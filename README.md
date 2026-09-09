@@ -29,13 +29,13 @@ Personal Neovim configuration built on top of [LazyVim](https://github.com/LazyV
 
 Beyond the LazyVim defaults, this config adds/customizes:
 
-- **AI assistants**: `chatgpt.lua`, `codex.lua`, `gemini.lua`, `gmn.lua`
+- **AI assistants**: `antigravity.lua` (see [ANTIGRAVITY.md](ANTIGRAVITY.md)), `chatgpt.lua`, `codex.lua`, `gemini.lua`, `gmn.lua`
 - **Editing/UI**: `oil.lua` (file manager), `mini-surround.lua`, `noice.lua`, `snacks.lua`, `kanagawa.lua` (colorscheme)
 - **Formatting/LSP**: `conform.lua`, `lsp.lua`, `treesitter-fix.lua`
 - **Git**: `lazygit.lua`
 - **Notes/wiki**: `vimwiki.lua`, `mkdnflow.lua`
 
-See `lua/plugins/` for individual specs and `lua/config/` for keymaps, options, and autocmds.
+See `lua/plugins/` for individual specs, `lua/config/` for keymaps/options/autocmds, and `ANTIGRAVITY.md` for Antigravity cheat sheet and usage.
 
 ## Installation
 

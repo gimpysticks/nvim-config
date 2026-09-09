@@ -17,3 +17,15 @@ vim.api.nvim_create_autocmd("BufEnter", {
     end)
   end,
 })
+
+-- Auto-reload buffers when modified externally (e.g. by Antigravity)
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+  group = vim.api.nvim_create_augroup("antigravity_autoread", { clear = true }),
+  desc = "Reload buffer if changed on disk by Antigravity or external tools",
+  callback = function()
+    if vim.fn.mode() ~= "c" and vim.fn.getcmdpos() == 0 then
+      vim.cmd("checktime")
+    end
+  end,
+})
+

@@ -5,3 +5,7 @@
 -- Set default column width to 80
 vim.opt.textwidth = 80
 vim.opt.wrap = true
+
+-- Automatically reload files changed outside Neovim (e.g. by Antigravity)
+vim.opt.autoread = true
+
