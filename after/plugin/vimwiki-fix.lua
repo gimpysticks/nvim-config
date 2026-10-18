@@ -41,12 +41,27 @@ vim.api.nvim_create_autocmd("FileType", {
       -- Delete the buffer
       vim.cmd('bdelete! ' .. vim.fn.fnameescape(fname))
       
+      -- Rebuild index.md with latest edits at the top
+      vim.fn.system('/home/sticks/bin/update_wiki_index')
+
       -- Refresh current buffer if we're in a wiki file
       if vim.fn.expand('%:p') ~= '' then
-        vim.cmd('edit')
+        vim.cmd('edit!')
       end
     end, {
       desc = "Delete current vimwiki file (fixed version)"
     })
+
+    -- Override VimwikiGenerateLinks so <leader>wgl and :VimwikiGenerateLinks place latest edits at the top
+    vim.api.nvim_buf_create_user_command(0, "VimwikiGenerateLinks", function()
+      local out = vim.fn.system('/home/sticks/bin/update_wiki_index')
+      if vim.fn.expand('%:p') == '/home/sticks/zets/index.md' then
+        vim.cmd('edit!')
+      end
+      print(vim.trim(out))
+    end, {
+      desc = "Generate wiki links sorted by latest edits at the top"
+    })
   end,
 })
+
